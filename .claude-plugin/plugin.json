@@ -1,0 +1,10 @@
+{
+  "name": "openwrt-reality-gateway",
+  "version": "1.0.0",
+  "description": "家庭透明网关执行手册：OpenWrt 24.10 + Nikki/mihomo 与 Debian 12 VPS（Xray VLESS+REALITY）的规则分流、fail-closed 断网保护、只读体检、验收与故障演练。",
+  "author": {
+    "name": "openwrt-reality-gateway contributors"
+  },
+  "license": "CC-BY-NC-SA-4.0 AND MIT",
+  "keywords": ["openwrt", "nikki", "mihomo", "xray", "reality", "gateway", "killswitch"]
+}

@@ -1,0 +1,45 @@
+openwrt-reality-gateway — 许可说明 / Licensing
+
+Copyright (c) 2026 openwrt-reality-gateway contributors
+
+本仓库采用双许可，按文件类型区分。
+This repository is dual-licensed, depending on the kind of file.
+
+1. 文档 / Documentation
+   范围：所有 Markdown 文档，包括 README.md、DISCLAIMER.md、tutorial/ 下的全部
+   文件、commands/ 下的全部文件，以及 skills/ 下的 SKILL.md、CHECKLIST.md、
+   CHANGELOG.md、references/ 和 scripts/reboot-drill.md。
+   许可：Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+         (CC BY-NC-SA 4.0)
+   要点：须署名；禁止商业使用；改编后须以相同许可共享。
+   全文：见 LICENSE-CC-BY-NC-SA-4.0.txt（Creative Commons 官方文本，未作修改）
+         https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+   Scope: all Markdown documents (README.md, DISCLAIMER.md, everything under
+   tutorial/ and commands/, and SKILL.md, CHECKLIST.md, CHANGELOG.md,
+   references/ and scripts/reboot-drill.md under skills/).
+   License: CC BY-NC-SA 4.0 — attribution required, no commercial use,
+   adaptations must be shared under the same license.
+
+2. 脚本与配置模板 / Scripts and configuration templates
+   范围：skills/openwrt-reality-gateway/scripts/ 下的 .sh 与 .ps1 文件，
+   skills/openwrt-reality-gateway/templates/ 下的全部文件，
+   .claude-plugin/ 下的 JSON 清单，以及 assets/ 下的图形文件。
+   许可：MIT License
+   全文：见 LICENSE-MIT
+
+   Scope: the .sh and .ps1 files under skills/openwrt-reality-gateway/scripts/,
+   everything under skills/openwrt-reality-gateway/templates/, the JSON
+   manifests under .claude-plugin/, and the graphics under assets/.
+   License: MIT — see LICENSE-MIT.
+
+3. 第三方内容 / Third-party material
+   本仓库不包含任何第三方软件的源码或二进制文件。文中引用的第三方项目
+   各自适用其自身的许可证。
+   This repository does not include source code or binaries of any third-party
+   software. Third-party projects referenced in the documentation remain under
+   their own licenses.
+
+许可证只授予著作权层面的许可，不免除使用者遵守 DISCLAIMER.md 及适用法律的义务。
+These licenses grant copyright permissions only. They do not release you from
+DISCLAIMER.md or from applicable law.

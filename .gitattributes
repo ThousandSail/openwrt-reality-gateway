@@ -1,0 +1,7 @@
+# 这些文件会被原样送到 Linux 路由器/服务器上执行或导入，必须保持 LF 换行
+*.sh   text eol=lf
+*.uci  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+# PowerShell 脚本带 UTF-8 BOM（兼容 Windows PowerShell 5.1），不要让 git 改动它
+*.ps1  -text

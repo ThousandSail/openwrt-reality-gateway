@@ -1,0 +1,13 @@
+{
+  "name": "gateway-skills",
+  "owner": {
+    "name": "openwrt-reality-gateway contributors"
+  },
+  "plugins": [
+    {
+      "name": "openwrt-reality-gateway",
+      "source": "./",
+      "description": "家庭透明网关执行手册：OpenWrt 24.10 + Nikki/mihomo 与 Debian 12 VPS（Xray VLESS+REALITY）的规则分流、fail-closed 断网保护、只读体检、验收与故障演练。"
+    }
+  ]
+}

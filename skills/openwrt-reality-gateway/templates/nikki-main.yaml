@@ -1,0 +1,104 @@
+# mihomo / Nikki profile 模板
+# 目标：/etc/nikki/profiles/main.yaml
+# 用法：替换 {{...}} 占位符 → mihomo -t 干跑 → 重启 Nikki
+# 实测版本：mihomo-meta 1.19.32 / Nikki 1.26.2 / OpenWrt 24.10.8
+
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 72
+geox-url:
+  geoip: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+  mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "+.lan"
+    - "+.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.pool.ntp.org"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://1.1.1.1/dns-query#Global
+    - https://8.8.8.8/dns-query#Global
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://223.5.5.5/dns-query
+      - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
+proxies:
+  - name: US-VPS
+    type: vless
+    server: "{{VPS_IP}}"
+    port: 443
+    uuid: "{{XRAY_UUID}}"
+    network: tcp
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: "{{REALITY_SNI}}"
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: "{{REALITY_PUBLIC_KEY}}"
+      short-id: "{{REALITY_SHORT_ID}}"
+      # 本项目实测：Xray 26.11.9 + mihomo 1.19.32 不开会 REALITY authentication failed
+      # mihomo 文档：服务端支持时可设为 true；升降级 Xray 后需复测
+      support-x25519mlkem768: true
+
+proxy-groups:
+  # 只放 VPS：VPS 不通就断，绝不回落
+  - name: Dedicated
+    type: select
+    proxies: [US-VPS]
+  # 总出口；以后接第三方订阅时加到这里，Dedicated 组保持不变
+  - name: Global
+    type: select
+    proxies: [US-VPS, DIRECT]
+
+rules:
+  # 电脑 SSH 管理 VPS 时直连，别绕进代理
+  - IP-CIDR,{{VPS_IP}}/32,DIRECT,no-resolve
+  # 屏蔽 QUIC，浏览器自动改用 TCP
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  # 专用出口分组：只走 VPS。第一条是验收用的回显页（https://www.cloudflare.com/cdn-cgi/trace），
+  # 后两条是占位，换成你自己要固定出口的域名（可增删多行；也可以用 GEOSITE,<分类>,Dedicated）
+  - DOMAIN,www.cloudflare.com,Dedicated
+  - DOMAIN-SUFFIX,example.com,Dedicated
+  - DOMAIN-SUFFIX,example.org,Dedicated
+  # 内网与国内直连
+  - GEOSITE,private,DIRECT
+  - GEOSITE,cn,DIRECT
+  # 已知国外域名走总出口
+  - GEOSITE,geolocation-!cn,Global
+  - GEOIP,private,DIRECT,no-resolve
+  # 国内 IP 直连（不要加 no-resolve）
+  - GEOIP,CN,DIRECT
+  # 兜底
+  - MATCH,Global

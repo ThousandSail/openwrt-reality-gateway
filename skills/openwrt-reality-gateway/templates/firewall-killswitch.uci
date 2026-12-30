@@ -1,0 +1,36 @@
+# 断网保护（fail-closed）UCI 片段
+# 目标：/etc/config/firewall 末尾追加（或按 references/06 用 uci 命令逐条添加）
+# 顺序即优先级：先放行内网段，再拒绝其余；四条都必须 proto 'all'
+# 用命名 section（ks_*），回滚时 uci delete firewall.ks_block 即可，不会误删别的规则
+# 实测：OpenWrt 24.10.8 / fw4；应用前先用 `fw4 print` 干跑确认
+
+config rule 'ks_allow_192'
+	option name 'allow-upstream-192'
+	option src 'lan'
+	option dest 'wan'
+	option dest_ip '192.168.0.0/16'
+	option proto 'all'
+	option target 'ACCEPT'
+
+config rule 'ks_allow_10'
+	option name 'allow-upstream-10'
+	option src 'lan'
+	option dest 'wan'
+	option dest_ip '10.0.0.0/8'
+	option proto 'all'
+	option target 'ACCEPT'
+
+config rule 'ks_allow_172'
+	option name 'allow-upstream-172'
+	option src 'lan'
+	option dest 'wan'
+	option dest_ip '172.16.0.0/12'
+	option proto 'all'
+	option target 'ACCEPT'
+
+config rule 'ks_block'
+	option name 'block-direct-wan'
+	option src 'lan'
+	option dest 'wan'
+	option proto 'all'
+	option target 'REJECT'
